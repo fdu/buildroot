@@ -1,0 +1,46 @@
+menu "Debian"
+
+config BR2_PACKAGE_DEBIAN
+       bool "Create a Debian filesystem"
+
+config BR2_DEBIAN_RELEASE
+       string "Release"
+       default "sid"
+       depends on BR2_PACKAGE_DEBIAN
+
+config BR2_DEBIAN_SIZE
+       string "Size in MB"
+       default "1024"
+       depends on BR2_PACKAGE_DEBIAN
+
+config BR2_DEBIAN_COMPONENTS
+       string "Components"
+       default "main non-free-firmware"
+       depends on BR2_PACKAGE_DEBIAN
+
+config BR2_DEBIAN_PACKAGES
+       string "Packages"
+       default "net-tools,openssh-server,pciutils,sudo,passwd,adduser,ntpsec,locales"
+       depends on BR2_PACKAGE_DEBIAN
+
+config BR2_DEBIAN_USERNAME
+       string "Username"
+       default "deb"
+       depends on BR2_PACKAGE_DEBIAN
+
+config BR2_DEBIAN_PASSWORD
+       string "Password"
+       default "deb"
+       depends on BR2_PACKAGE_DEBIAN
+
+config BR2_DEBIAN_LOCALE
+       string "Locale"
+       default "en_US.UTF-8"
+       depends on BR2_PACKAGE_DEBIAN
+
+config BR2_DEBIAN_TIMEZONE
+       string "Timezone"
+       default "Europe/Paris"
+       depends on BR2_PACKAGE_DEBIAN
+
+endmenu

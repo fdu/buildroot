@@ -42,7 +42,7 @@ endchoice
 
 config BR2_XTENSA_USE_MMU
 	bool "MMU support"
-	default y
+	default y if BR2_xtensa_fsf
 	depends on BR2_XTENSA_CUSTOM
 	select BR2_USE_MMU
 	help

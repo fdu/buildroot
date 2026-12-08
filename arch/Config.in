@@ -14,6 +14,7 @@ config BR2_USE_MMU
 
 config BR2_ARCH_HAS_FDPIC_SUPPORT
 	bool
+	default y if BR2_xtensa
 
 choice
 	prompt "Target Architecture"
